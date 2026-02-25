@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Martin Family Takes Europe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf8f4;
+      --ink: #1a1612;
+      --charcoal: #2e2a26;
+      --gold: #b8955a;
+      --gold-light: #d4b07a;
+      --muted: #8a8078;
+      --border: #d9d0c0;
+      --italy: #2d6a4f;
+      --france: #1a3a5c;
+      --spain: #8b1a1a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--warm-white);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--ink);
+      color: var(--cream);
+      text-align: center;
+      padding: 80px 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(184,149,90,0.04) 60px, rgba(184,149,90,0.04) 61px),
+        repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(184,149,90,0.04) 60px, rgba(184,149,90,0.04) 61px);
+    }
+
+    .header-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .header-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 8vw, 80px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      color: var(--cream);
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .header-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .header-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 32px auto;
+      animation: fadeUp 0.8s 0.25s ease both;
+    }
+
+    .header-divider span { color: var(--gold); font-size: 20px; }
+    .header-divider::before,
+    .header-divider::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .header-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(245,240,232,0.7);
+      animation: fadeUp 0.8s 0.35s ease both;
+    }
+
+    .countries-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-top: 50px;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .country-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 10px 28px;
+      border: 1px solid rgba(184,149,90,0.3);
+      color: var(--gold-light);
+    }
+
+    .country-tag + .country-tag { border-left: none; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--charcoal);
+      padding: 16px 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── INTRO SECTION ── */
+    .intro {
+      max-width: 720px;
+      margin: 80px auto;
+      padding: 0 40px;
+      text-align: center;
+    }
+
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 24px;
+      color: var(--charcoal);
+    }
+
+    .intro p {
+      font-size: 19px;
+      font-weight: 300;
+      color: var(--charcoal);
+      opacity: 0.85;
+    }
+
+    /* ── DESTINATION CARDS ── */
+    .destinations {
+      background: var(--cream);
+      padding: 80px 40px;
+    }
+
+    .destinations-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .destinations-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .destinations-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .dest-card {
+      position: relative;
+      height: 480px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .dest-card-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 120px;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .dest-card:hover .dest-card-bg { transform: scale(1.05); }
+
+    .dest-card.italy .dest-card-bg { background: linear-gradient(160deg, #1a3d2b 0%, #2d6a4f 50%, #4a9970 100%); }
+    .dest-card.france .dest-card-bg { background: linear-gradient(160deg, #0d2238 0%, #1a3a5c 50%, #2e5f8a 100%); }
+    .dest-card.spain .dest-card-bg  { background: linear-gradient(160deg, #4a0d0d 0%, #8b1a1a 50%, #c0392b 100%); }
+
+    .dest-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 36px 32px;
+      transition: background 0.4s;
+    }
+
+    .dest-card:hover .dest-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 55%);
+    }
+
+    .dest-flag {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .dest-country {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: white;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .dest-cities {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 16px;
+    }
+
+    .dest-posts-count {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .dest-corner {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-top: 2px solid rgba(255,255,255,0.3);
+      border-right: 2px solid rgba(255,255,255,0.3);
+    }
+
+    /* ── BLOG POSTS ── */
+    .posts-section {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 40px;
+    }
+
+    .posts-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    .posts-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .posts-header a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* Featured post */
+    .featured-post {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-bottom: 48px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .featured-image {
+      background: linear-gradient(135deg, #1a3d2b, #2d6a4f, #4a9970);
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 100px;
+      position: relative;
+    }
+
+    .featured-image .img-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .featured-content {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .post-country-badge {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      color: white;
+    }
+
+    .badge-italy  { background: var(--italy); }
+    .badge-france { background: var(--france); }
+    .badge-spain  { background: var(--spain); }
+
+    .post-date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .featured-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+    }
+
+    .featured-content p {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--charcoal);
+      opacity: 0.8;
+      margin-bottom: 28px;
+    }
+
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      transition: gap 0.2s;
+    }
+
+    .read-more:hover { gap: 14px; }
+
+    /* Post grid */
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .post-card {
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    .post-card-image {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+    }
+
+    .post-card-image.italy-bg  { background: linear-gradient(135deg, #1a3d2b, #4a9970); }
+    .post-card-image.france-bg { background: linear-gradient(135deg, #0d2238, #2e5f8a); }
+    .post-card-image.spain-bg  { background: linear-gradient(135deg, #4a0d0d, #c0392b); }
+
+    .post-card-body { padding: 24px; }
+
+    .post-card-body h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--charcoal);
+      margin: 12px 0 8px;
+    }
+
+    .post-card-body p {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── ADD POST SECTION ── */
+    .add-post {
+      background: var(--ink);
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .add-post h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .add-post h2 em { font-style: italic; color: var(--gold-light); }
+
+    .add-post p {
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(245,240,232,0.55);
+      margin-bottom: 36px;
+    }
+
+    /* ── WRITE A POST FORM ── */
+    .write-section {
+      max-width: 760px;
+      margin: 80px auto;
+      padding: 0 40px;
+    }
+
+    .write-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .write-section > p {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 150px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--ink);
+      border: 2px solid var(--ink);
+      padding: 16px 40px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: transparent;
+      border: 1px solid rgba(184,149,90,0.5);
+      padding: 16px 40px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(184,149,90,0.15);
+      border-color: var(--gold);
+    }
+
+    /* ── ITINERARY TIMELINE ── */
+    .itinerary {
+      background: var(--cream);
+      padding: 80px 40px;
+    }
+
+    .itinerary-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .itinerary-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .itinerary-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+      padding-left: 32px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -44px;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--cream);
+    }
+
+    .timeline-country {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .tc-italy  { color: var(--italy); }
+    .tc-france { color: var(--france); }
+    .tc-spain  { color: var(--spain); }
+
+    .timeline-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .timeline-desc {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(245,240,232,0.45);
+      text-align: center;
+      padding: 48px 40px;
+    }
+
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
+    footer p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,22,18,0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--warm-white);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 56px;
+      position: relative;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--muted);
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    .modal h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      margin-bottom: 8px;
+      color: var(--charcoal);
+    }
+
+    .modal > p {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .success-msg .success-icon { font-size: 48px; margin-bottom: 16px; }
+
+    .success-msg h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .success-msg p { font-size: 16px; color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .dest-grid { grid-template-columns: 1fr; }
+      .dest-card { height: 260px; }
+      .featured-post { grid-template-columns: 1fr; }
+      .featured-image { min-height: 200px; }
+      .post-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .modal { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-eyebrow">A Family Travel Journal</div>
+    <h1 class="header-title">Martin Family<br><em>Takes Europe</em></h1>
+    <div class="header-divider"><span>✦</span></div>
+    <p class="header-subtitle">Following our adventure across the continent, one memory at a time</p>
+    <div class="countries-bar">
+      <div class="country-tag">🇮🇹 Italy</div>
+      <div class="country-tag">🇫🇷 France</div>
+      <div class="country-tag">🇪🇸 Spain</div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">Martin Family Takes Europe</div>
+      <ul class="nav-links">
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#posts">Journal</a></li>
+        <li><a href="#itinerary">Itinerary</a></li>
+        <li><a href="#" onclick="openModal(); return false;">Add Post</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- INTRO -->
+  <section class="intro fade-in">
+    <div class="section-label">Our Story</div>
+    <h2>Three Countries. One Family. Countless Memories.</h2>
+    <p>Welcome to our travel journal, where we'll be documenting every croissant, piazza, and tapas bar we encounter on our grand European adventure. Pull up a chair and join us.</p>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="destinations" id="destinations">
+    <div class="destinations-inner">
+      <div class="destinations-header fade-in">
+        <div class="section-label">Where We're Going</div>
+        <h2>Our Destinations</h2>
+      </div>
+      <div class="dest-grid fade-in">
+        <div class="dest-card italy">
+          <div class="dest-card-bg">🏛️</div>
+          <div class="dest-overlay">
+            <div class="dest-flag">🇮🇹</div>
+            <div class="dest-country">Italy</div>
+            <div class="dest-cities">Rome · Florence · Venice</div>
+            <div class="dest-posts-count">0 posts so far</div>
+          </div>
+          <div class="dest-corner"></div>
+        </div>
+        <div class="dest-card france">
+          <div class="dest-card-bg">🗼</div>
+          <div class="dest-overlay">
+            <div class="dest-flag">🇫🇷</div>
+            <div class="dest-country">France</div>
+            <div class="dest-cities">Paris · Nice · Lyon</div>
+            <div class="dest-posts-count">0 posts so far</div>
+          </div>
+          <div class="dest-corner"></div>
+        </div>
+        <div class="dest-card spain">
+          <div class="dest-card-bg">💃</div>
+          <div class="dest-overlay">
+            <div class="dest-flag">🇪🇸</div>
+            <div class="dest-country">Spain</div>
+            <div class="dest-cities">Barcelona · Madrid · Seville</div>
+            <div class="dest-posts-count">0 posts so far</div>
+          </div>
+          <div class="dest-corner"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG POSTS -->
+  <section class="posts-section" id="posts">
+    <div class="posts-header fade-in">
+      <h2>The Journal</h2>
+      <a href="#">All Entries →</a>
+    </div>
+
+    <!-- Featured placeholder -->
+    <div class="featured-post fade-in" id="featured-area">
+      <div class="featured-image">
+        🌍
+        <div class="img-label">Your first photo here</div>
+      </div>
+      <div class="featured-content">
+        <div class="post-meta">
+          <span class="post-country-badge badge-italy">Italy</span>
+          <span class="post-date">Coming Soon</span>
+        </div>
+        <h3>Our First Entry Awaits</h3>
+        <p>The adventure hasn't started yet — but when it does, your first post will live right here as the featured story. Add your first entry using the button below.</p>
+        <a href="#" class="read-more" onclick="openModal(); return false;">Write First Post →</a>
+      </div>
+    </div>
+
+    <!-- Post grid -->
+    <div class="post-grid fade-in" id="post-grid">
+      <div class="post-card">
+        <div class="post-card-image italy-bg">✈️</div>
+        <div class="post-card-body">
+          <div class="post-meta">
+            <span class="post-country-badge badge-italy">Italy</span>
+          </div>
+          <h4>Your Italy posts will appear here</h4>
+          <p>Document the Colosseum, gelato hunts, and everything in between.</p>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-card-image france-bg">🥐</div>
+        <div class="post-card-body">
+          <div class="post-meta">
+            <span class="post-country-badge badge-france">France</span>
+          </div>
+          <h4>Your France posts will appear here</h4>
+          <p>Parisian strolls, Côte d'Azur sunsets, and the world's best pastries.</p>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-card-image spain-bg">🥘</div>
+        <div class="post-card-body">
+          <div class="post-meta">
+            <span class="post-country-badge badge-spain">Spain</span>
+          </div>
+          <h4>Your Spain posts will appear here</h4>
+          <p>Tapas bars, Gaudí, flamenco shows — Spain is waiting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD POST CTA -->
+  <section class="add-post fade-in">
+    <div class="section-label" style="color:var(--gold)">Share Your Story</div>
+    <h2>Just got back from somewhere <em>incredible?</em></h2>
+    <p>Write it down before the memory fades. Your future self will thank you.</p>
+    <button class="btn-outline" onclick="openModal()">Add a New Journal Entry</button>
+  </section>
+
+  <!-- ITINERARY -->
+  <section class="itinerary" id="itinerary">
+    <div class="itinerary-inner">
+      <div class="itinerary-header fade-in">
+        <div class="section-label">The Plan</div>
+        <h2>Our Itinerary</h2>
+      </div>
+      <div class="timeline fade-in" id="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-country tc-italy">🇮🇹 Italy — First Stop</div>
+          <div class="timeline-title">Arrival in Rome</div>
+          <div class="timeline-desc">Beginning our adventure in the Eternal City. Dates TBD.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-country tc-italy">🇮🇹 Italy</div>
+          <div class="timeline-title">Florence & Venice</div>
+          <div class="timeline-desc">Renaissance art, canals, and the best pasta in the world.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-country tc-france">🇫🇷 France — Second Stop</div>
+          <div class="timeline-title">Arrival in Paris</div>
+          <div class="timeline-desc">The City of Light calls. Dates TBD.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-country tc-spain">🇪🇸 Spain — Final Stop</div>
+          <div class="timeline-title">Barcelona & Beyond</div>
+          <div class="timeline-desc">Winding down in the best way possible. Dates TBD.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-country" style="color:var(--gold)">✈️ Home</div>
+          <div class="timeline-title">Return with Full Hearts</div>
+          <div class="timeline-desc">And overflowing suitcases.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Martin Family Takes Europe</div>
+    <p>A Family Travel Journal &nbsp;✦&nbsp; Italy · France · Spain</p>
+  </footer>
+
+  <!-- ADD POST MODAL -->
+  <div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div id="form-content">
+        <div class="section-label">New Entry</div>
+        <h2>Write a Journal Post</h2>
+        <p>Capture the moment while it's fresh.</p>
+
+        <div class="form-group">
+          <label>Post Title</label>
+          <input type="text" id="post-title" placeholder="e.g. Sunset over the Colosseum" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Country</label>
+            <select id="post-country">
+              <option value="">Select a country…</option>
+              <option value="italy">🇮🇹 Italy</option>
+              <option value="france">🇫🇷 France</option>
+              <option value="spain">🇪🇸 Spain</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>City / Location</label>
+            <input type="text" id="post-city" placeholder="e.g. Rome" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your Story</label>
+          <textarea id="post-body" placeholder="Tell us what happened today…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Author Name</label>
+          <input type="text" id="post-author" placeholder="e.g. Sarah Martin" />
+        </div>
+        <button class="btn-primary" onclick="submitPost()">Publish Entry →</button>
+      </div>
+      <div class="success-msg" id="success-msg">
+        <div class="success-icon">✦</div>
+        <h3>Entry Published!</h3>
+        <p>Your post has been added to the journal.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Scroll animations ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ── Modal ──
+    function openModal() {
+      document.getElementById('modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow = '';
+      document.getElementById('form-content').style.display = 'block';
+      document.getElementById('success-msg').style.display = 'none';
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modal')) closeModal();
+    }
+
+    // ── Persistent Storage via localStorage ──
+    const STORAGE_KEY = 'martin_europe_posts';
+
+    const countryColors = { italy: '#2d6a4f', france: '#1a3a5c', spain: '#8b1a1a' };
+    const countryEmojis = { italy: '🇮🇹', france: '🇫🇷', spain: '🇪🇸' };
+    const countryBgs    = { italy: 'italy-bg', france: 'france-bg', spain: 'spain-bg' };
+    const countryBadges = { italy: 'badge-italy', france: 'badge-france', spain: 'badge-spain' };
+    const countryIcons  = { italy: '🏛️', france: '🗼', spain: '💃' };
+
+    function loadPosts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved).map(p => ({ ...p, date: new Date(p.date) })) : [];
+      } catch(e) { return []; }
+    }
+
+    function savePosts(posts) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(posts)); } catch(e) {}
+    }
+
+    // Load posts on page open
+    let posts = loadPosts();
+    if (posts.length) renderPosts();
+
+    function submitPost() {
+      const title   = document.getElementById('post-title').value.trim();
+      const country = document.getElementById('post-country').value;
+      const city    = document.getElementById('post-city').value.trim();
+      const body    = document.getElementById('post-body').value.trim();
+      const author  = document.getElementById('post-author').value.trim();
+
+      if (!title || !country || !body) {
+        alert('Please fill in the title, country, and your story.');
+        return;
+      }
+
+      const post = { title, country, city, body, author, date: new Date() };
+      posts.unshift(post);
+      savePosts(posts);
+      renderPosts();
+
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('success-msg').style.display  = 'block';
+
+      // Reset form
+      ['post-title','post-city','post-body','post-author'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('post-country').value = '';
+
+      setTimeout(closeModal, 2200);
+    }
+
+    function formatDate(d) {
+      return new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    }
+
+    function deletePost(index) {
+      if (!confirm('Delete this post? This cannot be undone.')) return;
+      posts.splice(index, 1);
+      savePosts(posts);
+      renderPosts();
+    }
+
+    function renderPosts() {
+      if (!posts.length) return;
+
+      // Update featured
+      const latest = posts[0];
+      const featuredArea = document.getElementById('featured-area');
+      featuredArea.innerHTML = `
+        <div class="featured-image" style="background:linear-gradient(135deg,${countryColors[latest.country]}22,${countryColors[latest.country]})">
+          <span style="font-size:100px">${countryIcons[latest.country]}</span>
+        </div>
+        <div class="featured-content">
+          <div class="post-meta">
+            <span class="post-country-badge ${countryBadges[latest.country]}">${countryEmojis[latest.country]} ${latest.country.charAt(0).toUpperCase()+latest.country.slice(1)}</span>
+            <span class="post-date">${formatDate(latest.date)}</span>
+          </div>
+          <h3>${latest.title}</h3>
+          <p>${latest.body.substring(0,200)}${latest.body.length>200?'…':''}</p>
+          ${latest.author ? `<p style="font-style:italic;opacity:0.6;font-size:15px;margin-bottom:16px">— ${latest.author}${latest.city ? ', '+latest.city : ''}</p>`:''}
+          <div style="display:flex;align-items:center;gap:24px">
+            <a href="#" class="read-more" onclick="return false;">Featured Post</a>
+            <button onclick="deletePost(0)" style="background:none;border:none;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#8a8078;cursor:pointer;padding:0;transition:color 0.2s" onmouseover="this.style.color='#8b1a1a'" onmouseout="this.style.color='#8a8078'">✕ Delete</button>
+          </div>
+        </div>
+      `;
+
+      // Update grid
+      const grid = document.getElementById('post-grid');
+      grid.innerHTML = posts.slice(1).map((p, i) => `
+        <div class="post-card">
+          <div class="post-card-image ${countryBgs[p.country]}">${countryIcons[p.country]}</div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span class="post-country-badge ${countryBadges[p.country]}">${countryEmojis[p.country]} ${p.country.charAt(0).toUpperCase()+p.country.slice(1)}</span>
+              <span class="post-date" style="font-family:'Montserrat';font-size:10px;color:#8a8078">${formatDate(p.date)}</span>
+            </div>
+            <h4>${p.title}</h4>
+            <p>${p.body.substring(0,100)}${p.body.length>100?'…':''}</p>
+            ${p.author ? `<p style="font-style:italic;font-size:14px;color:#b8955a;margin-top:8px">— ${p.author}</p>` : ''}
+            <button onclick="deletePost(${i+1})" style="background:none;border:none;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c0b8b0;cursor:pointer;padding:8px 0 0;transition:color 0.2s" onmouseover="this.style.color='#8b1a1a'" onmouseout="this.style.color='#c0b8b0'">✕ Delete</button>
+          </div>
+        </div>
+      `).join('') || '<p style="color:var(--muted);font-style:italic;padding:20px 0">More posts will appear here…</p>';
+    }
+  </script>
+</body>
+</html>
